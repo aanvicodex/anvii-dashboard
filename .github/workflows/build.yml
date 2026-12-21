@@ -32,9 +32,10 @@ jobs:
         run: |
           mkdir -p gradle/wrapper
           if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
-            curl -fsSL -o /tmp/gradle-dist.zip https://services.gradle.org/distributions/gradle-8.2-bin.zip
-            unzip -p /tmp/gradle-dist.zip gradle-8.2/lib/plugins/gradle-wrapper.jar > gradle/wrapper/gradle-wrapper.jar
-            rm -f /tmp/gradle-dist.zip
+            curl -fsSL -o /tmp/gradle-8.2-bin.zip https://services.gradle.org/distributions/gradle-8.2-bin.zip
+            unzip -o /tmp/gradle-8.2-bin.zip "gradle-8.2/lib/plugins/gradle-wrapper.jar" -d /tmp/gradle-extract/
+            cp /tmp/gradle-extract/gradle-8.2/lib/plugins/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.jar
+            rm -rf /tmp/gradle-8.2-bin.zip /tmp/gradle-extract/
           fi
 
       - name: Build APK with Gradle
